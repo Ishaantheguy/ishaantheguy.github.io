@@ -1,0 +1,25 @@
+---
+import { reference } from "astro:content";
+import '../styles/global.css';
+
+const { references } = Astro.props;
+const hasReferences = references && Object.keys(references).length > 0;
+---
+{ hasReferences && (
+    <>
+    <hr>
+    <div class="references">
+        <h2>References</h2>
+        <ol>
+            {
+                Object.entries(references).map(([ref_num,list])=>
+                <li id={`ref-${ref_num}`}>
+                    <p>{list[1]} :- <a href={list[0]}>{list[0]}</a></p>
+                </li>
+            )
+            }
+        </ol>
+    </div>
+    <hr>
+    </>
+)}

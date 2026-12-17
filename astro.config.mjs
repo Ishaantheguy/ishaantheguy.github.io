@@ -4,11 +4,15 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import icon from "astro-icon";
 import { defineConfig, fontProviders } from 'astro/config';
+import { referencing } from './remark_plugins/remark_reference.mjx';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://ishaantheguy.in', 
 	integrations: [mdx(), sitemap(), icon()],
+	markdown : {
+		remarkPlugins: [referencing],
+	},
 	fonts: [
 		{
 			provider: fontProviders.local(),

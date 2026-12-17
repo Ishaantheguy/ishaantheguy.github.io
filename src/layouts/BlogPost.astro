@@ -7,9 +7,10 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import BlogBackground from '../components/BlogBackground.astro';
 import TableOfContents from '../components/TableOfContents.astro';
+import Reference from '../components/References.astro';
+import { reference } from 'astro:content';
 type Props = CollectionEntry<'blog'>['data'];
-
-const { title, description, pubDate, updatedDate, heroImage, headings} = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, references ,headings} = Astro.props;
 ---
 
 <html lang="en">
@@ -100,6 +101,7 @@ const { title, description, pubDate, updatedDate, heroImage, headings} = Astro.p
 							<hr />
 						</div>
 						<slot />
+						<Reference references={references}></Reference>
 					</div>
 				</article>
 			</main>

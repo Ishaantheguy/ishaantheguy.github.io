@@ -1,0 +1,44 @@
+import {visit} from 'unist-util-visit';
+import {open} from 'node:fs/promises';
+
+export function referencing(){
+	async function transformer(tree,file){
+		file.data.astro.frontmatter["references"] = {};
+		var cite_count = 1;
+		visit(tree, 'text', function (node, index, parent) {
+			if (node.value.includes('\\cite'))
+			{
+				const idx = node.value.indexOf('\\cite{')
+				var url_val;
+				var url_tag;
+
+				if (node.value.length >= "\\cite{".length)
+				{
+					node.value = node.value.slice(0,idx) + node.value.slice(idx+'\\cite{'.length,node.value.length)
+					if (parent.children[1].type=="link")
+					{
+						const no_underline = {
+							"hProperties":{
+								"className": ['no-underline']
+							}
+						}
+						parent.children[1]["data"] = no_underline;
+						url_val = parent.children[1].url.slice(0,parent.children[1].url.indexOf('}'));
+						parent.children[1].url = `#ref-${cite_count}`;
+						parent.children[1].children[0].value = `[ ${cite_count} ]`;
+					}
+					if (parent.children[2].type == "text")
+					{
+						url_tag = parent.children[2].value.slice(parent.children[2].value.indexOf('{')+1,parent.children[2].value.indexOf('}'));
+						parent.children[2].value = ""
+					}
+					
+				}
+				file.data.astro.frontmatter["references"][cite_count++] = [url_val, url_tag];
+			}
+		})
+
+	}
+	return transformer;
+}
+

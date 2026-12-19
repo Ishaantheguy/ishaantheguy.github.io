@@ -51,6 +51,10 @@ main {
 }
 html { scroll-behavior: smooth; }
 
+code {
+	color: var(--bg-obsidian);
+}
+
 html,
 body {
 	overflow-x: hidden;

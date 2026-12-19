@@ -5,11 +5,7 @@ export function referencing(){
 	async function transformer(tree,file){
 		file.data.astro.frontmatter["references"] = {};
 		var cite_count = 1;
-		var tree_str = JSON.stringify(tree,null,2);
-		var tree_file = await open('/home/ishaantheguy/tempting.txt','w');
-		// console.log("tree_file:",tree_file);
-		tree_file.writeFile(tree_str);
-		tree_file.close();
+		
 		visit(tree, 'text', function (node, index, parent) {
 			if (node.value.includes('\\cite'))
 			{
@@ -42,11 +38,6 @@ export function referencing(){
 				file.data.astro.frontmatter["references"][cite_count++] = [url_val, url_tag];
 			}
 		})
-		tree_str = JSON.stringify(tree,null,2);
-		tree_file = await open('/home/ishaantheguy/tempting2.txt','w');
-		// console.log("tree_file:",tree_file);
-		tree_file.writeFile(tree_str);
-		tree_file.close();
 
 	}
 	return transformer;

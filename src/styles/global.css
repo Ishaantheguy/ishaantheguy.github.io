@@ -51,6 +51,10 @@ main {
 }
 html { scroll-behavior: smooth; }
 
+code {
+	color: var(--bg-obsidian);
+}
+
 html,
 body {
 	overflow-x: hidden;
@@ -439,6 +443,9 @@ section { padding: 30px 0; }
 	color: #C8A97E;
 }
 
+.no-underline {
+	text-decoration: none;
+}
 
 
 /* Finally the actual BLOGS */

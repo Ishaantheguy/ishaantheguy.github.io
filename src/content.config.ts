@@ -17,6 +17,7 @@ const blog = defineCollection({
 			tags: z.array(z.string()).default([]),
 			type: z.array(z.string()).default([]),
 			is_anchor: z.string(),
+			references: z.record(z.string(),z.array(z.string())).default({})
 		}),
 });
 
